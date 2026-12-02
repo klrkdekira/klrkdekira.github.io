@@ -5,7 +5,7 @@ css:
 
 build: css
 	@if [ ! -f static/CNAME ] && [ -f CNAME ]; then cp CNAME static/CNAME; fi
-	go tool hugo build --gc --minify --noBuildLock -d docs
+	go tool hugo build --gc --minify --cleanDestinationDir --noBuildLock -d docs
 	@test -f docs/CNAME || cp static/CNAME docs/CNAME
 
 serve: css

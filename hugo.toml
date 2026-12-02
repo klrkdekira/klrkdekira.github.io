@@ -19,7 +19,8 @@ isPlainText = true
 notAlternative = true
 
 [outputs]
-home = ["HTML", "RSS", "llmstxt"]
+# No posts yet; add "RSS" back when there is content to syndicate
+home = ["HTML", "llmstxt"]
 
 [params]
 authorName = "Chee Leong"
@@ -192,3 +193,9 @@ github = "https://github.com/klrkdekira/BillWatcherNext"
 status = "Active"
 highlight = "Preserves timestamped page and document snapshots, tracks content changes, and serves a searchable server-rendered index and API."
 tech = ["Python", "FastAPI", "PostgreSQL", "JSON-LD"]
+
+# Keep notes about assets out of the published site
+[[module.mounts]]
+source = "static"
+target = "static"
+files = ["! **/README.md"]
